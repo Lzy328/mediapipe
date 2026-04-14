@@ -1,0 +1,219 @@
+// ============================================
+// Vision Lab — Global Design Tokens
+// ============================================
+
+// --- Colors ---
+$primary: #6C63FF;
+$primary-dark: #5046E5;
+$primary-light: #8B83FF;
+$blue: #3B82F6;
+$cyan: #00D4FF;
+
+$accent-amber: #F59E0B;
+$accent-amber-dark: #D97706;
+$accent-green: #10B981;
+$accent-green-dark: #059669;
+$accent-red: #EF4444;
+$accent-red-dark: #DC2626;
+
+$text-primary: #1a1a2e;
+$text-secondary: #666;
+$text-muted: #888;
+$text-hint: #999;
+
+$bg-body: #f0f2f5;
+$bg-card: #ffffff;
+$bg-input: #fafafa;
+
+$border-default: rgba(0, 0, 0, 0.05);
+$border-input: #e8e8ee;
+
+// --- Sidebar ---
+$sidebar-bg: #0f0f23;
+$sidebar-text: #e8eaed;
+$sidebar-muted: #9aa0b8;
+$sidebar-hover-bg: rgba(108, 99, 255, 0.08);
+$sidebar-active-bg: linear-gradient(135deg, rgba(108, 99, 255, 0.2), rgba(59, 130, 246, 0.15));
+
+// --- Typography ---
+$font-display: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+$font-mono: 'Space Mono', monospace;
+
+// --- Spacing ---
+$sidebar-width: 280px;
+$sidebar-collapsed-width: 72px;
+$topbar-height: auto; // flexible
+
+// --- Radius ---
+$radius-sm: 8px;
+$radius-md: 12px;
+$radius-lg: 16px;
+$radius-xl: 18px;
+$radius-2xl: 20px;
+$radius-24: 24px;
+
+// --- Transitions ---
+$ease-out: cubic-bezier(0.25, 0.8, 0.25, 1);
+$transition-base: all 0.2s ease;
+$transition-smooth: all 0.3s $ease-out;
+
+// --- Shadows ---
+$shadow-card: 0 8px 32px rgba(0, 0, 0, 0.12);
+$shadow-float: 0 20px 50px rgba(108, 99, 255, 0.12);
+$shadow-modal: 0 25px 60px rgba(0, 0, 0, 0.3);
+
+// --- Breakpoints ---
+$breakpoint-lg: 1024px;
+$breakpoint-md: 768px;
+$breakpoint-sm: 480px;
+
+// --- Mixins ---
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin font-heading($size) {
+  font-family: $font-display;
+  font-size: $size;
+  font-weight: 700;
+  color: $text-primary;
+}
+
+@mixin font-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #444;
+  margin-bottom: 6px;
+  font-family: $font-display;
+}
+
+@mixin btn-base {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: $radius-md;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: $font-display;
+  transition: $transition-base;
+}
+
+@mixin input-base {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid $border-input;
+  border-radius: $radius-md;
+  font-size: 14px;
+  outline: none;
+  transition: $transition-base;
+  font-family: $font-display;
+  background: $bg-input;
+  box-sizing: border-box;
+
+  &:focus {
+    border-color: $primary;
+    background: $bg-card;
+    box-shadow: 0 0 0 4px rgba($primary, 0.1);
+  }
+}
+
+@mixin card-base {
+  background: $bg-card;
+  border-radius: $radius-lg;
+  padding: 22px 26px;
+  border: 1px solid $border-default;
+}
+
+@mixin stat-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: $radius-md;
+  background: #f5f5fa;
+  font-size: 13px;
+}
+
+@mixin page-header {
+  @include flex-between;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  h2 {
+    @include font-heading(26px);
+    margin-bottom: 4px;
+  }
+
+  p {
+    color: $text-secondary;
+    font-size: 14px;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 10px;
+  }
+}
+
+@mixin viewport-base {
+  margin-bottom: 28px;
+
+  .video-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: $radius-xl;
+    overflow: hidden;
+    background: #000;
+    box-shadow: $shadow-card;
+  }
+
+  .detection-canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .overlay-hint {
+    position: absolute;
+    inset: 0;
+    @include flex-center;
+    flex-direction: column;
+    gap: 14px;
+    color: rgba(255, 255, 255, 0.5);
+
+    p {
+      font-family: $font-display;
+      font-size: 15px;
+    }
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .model-tag {
+    padding: 6px 14px;
+    border-radius: $radius-sm;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: $font-mono;
+  }
+}
