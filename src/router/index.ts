@@ -45,6 +45,12 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '姿态估计', icon: 'User' },
       },
       {
+        path: 'bracelet',
+        name: 'Bracelet',
+        component: () => import('@/views/bracelet.vue'),
+        meta: { title: '手串定制', icon: 'MagicStick' },
+      },
+      {
         path: 'profile',
         name: 'Profile',
         component: () => import('@/views/Profile.vue'),
