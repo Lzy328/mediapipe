@@ -59,6 +59,12 @@ const routes: RouteRecordRaw[] = [
     ],
   },
   {
+    path: '/fullScreen',
+    name: 'FullScreen',
+    component: () => import('@/views/fullScreen/index.vue'),
+    meta: { title: '全屏', requiresAuth: false },
+  },
+  {
     path: '/:pathMatch(.*)*',
     redirect: '/dashboard',
   },

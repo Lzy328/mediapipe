@@ -29,14 +29,14 @@ body {
   font-family: $font-display;
   color: $text-primary;
   background: $bg-body;
-  line-height: 1.6;
+  //line-height: 1.6;
   overflow-x: hidden;
 }
 
 // Custom scrollbar
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba($primary, 0.25); border-radius: 3px; }
+//::-webkit-scrollbar-thumb { background: rgba($primary, 0.25); border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: rgba($primary, 0.4); }
 
 // Selection
